@@ -434,7 +434,7 @@ body {
 </div>
 
 <div class="section-connector">
-  <span class="sc-label">Weights power Serving ↑</span>
+  <span class="sc-label">Weights + Cloud → Inference ↑</span>
   <div class="sc-inner">
     <div class="sc-head-up"></div>
     <div class="sc-line"></div>
@@ -478,20 +478,6 @@ body {
 
   <div class="arrow-col">→</div>
 
-  <!-- GPU Compute -->
-  <div class="lc l-gpu">
-    <div class="tag">Hardware <span class="ab ab-choke">Chokepoint</span></div>
-    <div class="title">🖥 GPUs / TPUs</div>
-    <div class="desc">NVIDIA controls ~80% of training. Every major lab has custom silicon to escape pricing &amp; export control dependency.</div>
-    <div class="chips">
-      <span class="chip">NVIDIA H100/B200</span>
-      <span class="chip">Google TPU v5</span>
-      <span class="chip">AWS Trainium</span>
-    </div>
-  </div>
-
-  <div class="arrow-col">→</div>
-
   <!-- Base Models -->
   <div class="lc l-base">
     <div class="tag">Foundation <span class="ab ab-moat">Moat</span></div>
@@ -511,7 +497,7 @@ body {
   <div class="lc l-ft">
     <div class="tag">Specialization <span class="ab ab-extract">Value Extract</span></div>
     <div class="title">🎯 Fine-tuning &amp; RLHF</div>
-    <div class="desc">DPO, instruction-tuning. Whoever owns exclusive vertical data (EHRs, legal filings) builds durable moats here.</div>
+    <div class="desc">Output of GPU training base model on curated domain data. Whoever owns exclusive vertical data (EHRs, legal filings) builds the deepest moat without needing to own the model.</div>
     <div class="chips">
       <span class="chip">RLHF / DPO</span>
       <span class="chip">LoRA / QLoRA</span>
@@ -521,7 +507,7 @@ body {
 </div>
 
 <div class="section-connector">
-  <span class="sc-label">Raw compute powers Training ↑</span>
+  <span class="sc-label">Data ↓ GPU · Fine-tune weights ↑</span>
   <div class="sc-inner">
     <div class="sc-head-up"></div>
     <div class="sc-line"></div>
@@ -568,11 +554,26 @@ body {
   <!-- arrow -->
   <div class="arrow-col">→</div>
 
+  <!-- GPU Compute -->
+  <div class="lc l-gpu">
+    <div class="tag">Hardware <span class="ab ab-choke">Chokepoint</span></div>
+    <div class="title">🖥 GPUs / TPUs</div>
+    <div class="desc">Training engine: data + base weights in → fine-tuned weights out. Lives inside DCs. NVIDIA ~80% share; labs racing to custom silicon to escape pricing &amp; export controls.</div>
+    <div class="chips">
+      <span class="chip">NVIDIA H100/B200</span>
+      <span class="chip">Google TPU v5</span>
+      <span class="chip">AWS Trainium</span>
+    </div>
+  </div>
+
+  <!-- arrow -->
+  <div class="arrow-col">→</div>
+
   <!-- Cloud -->
   <div class="lc l-cloud">
     <div class="tag">Virtualization <span class="gb">Bypassed for Training</span></div>
     <div class="title">☁️ Cloud Services</div>
-    <div class="desc">Orchestration over physical hardware. Labs bypass for training but still rely on it for inference &amp; enterprise reach.</div>
+    <div class="desc">Stores all model weights (base + fine-tuned) and elastically serves inference. Bypassed for large-scale training — labs go direct DC→GPU — but remains the delivery layer for every production deployment.</div>
     <div class="chips">
       <span class="chip">AWS</span>
       <span class="chip">Azure AI</span>
@@ -596,13 +597,13 @@ body {
     <div class="ib-title" style="color:#818cf8;">📦 Data is the Real Bottleneck</div>
     <div class="ib-text">
       Compute is expensive but procurable. Proprietary labeled data — EHRs, legal filings, financial records — cannot be recreated at any price.
-      <strong>Whoever controls exclusive vertical data at Layer 2 or 5 builds a durable moat</strong> without needing to own the model.
+      <strong>Whoever controls exclusive vertical data in Applications or Fine-tuning builds a durable moat</strong> without needing to own the model.
     </div>
   </div>
   <div class="insight-box">
     <div class="ib-title" style="color:#c084fc;">🔁 The Flywheel Closes the Loop</div>
     <div class="ib-text">
-      Usage in Layer 8 generates labeled behavioral data → flows back into Layer 5 fine-tuning → stronger models → deeper lock-in.
+      Usage in Applications generates labeled behavioral data → flows back into Fine-tuning → stronger models → deeper lock-in.
       <strong>Energy cost is now the COGS of intelligence.</strong>
       The lab with the best power-to-intelligence ratio compounds every run.
     </div>
